@@ -1,0 +1,13 @@
+services:
+  yr-api-metrics:
+    build: .
+    container_name: yr-api-metrics
+    ports:
+      - "8000:8000"
+    environment:
+      WEATHER_API_URL: "https://api.met.no/weatherapi/locationforecast/2.0/compact?altitude=58&lat=55.60963&lon=13.572"
+      POLL_INTERVAL_SECONDS: "900"
+      REQUEST_TIMEOUT_SECONDS: "15"
+      PORT: "8000"
+      USER_AGENT: "yr-api-metrics/1.0 (+https://github.com/example/yr-api-metrics)"
+    restart: unless-stopped
