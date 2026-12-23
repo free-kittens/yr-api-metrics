@@ -19,5 +19,5 @@ Only the latest release gets security fixes.
 ## Running the exporter
 
 The exporter needs no secrets. Its weather URL contains the coordinates you ask
-about, which `/metrics` shows to anyone who can reach it, so keep the exporter on
-your own network if that location is your home.
+about, so if they are your home, keep that URL out of public repositories and
+shared compose files. `/metrics` doesn't show the coordinates.
