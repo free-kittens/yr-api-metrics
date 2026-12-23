@@ -20,9 +20,10 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s",
 )
 
+# The default is Oslo, as an example. Set WEATHER_API_URL to your own place.
 API_URL = os.getenv(
     "WEATHER_API_URL",
-    "https://api.met.no/weatherapi/locationforecast/2.0/compact?altitude=58&lat=55.60963&lon=13.572",
+    "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.9139&lon=10.7522&altitude=10",
 )
 LISTEN_HOST = os.getenv("LISTEN_HOST", "0.0.0.0")
 LISTEN_PORT = int(os.getenv("PORT", "8000"))
@@ -30,7 +31,7 @@ POLL_INTERVAL_SECONDS = int(os.getenv("POLL_INTERVAL_SECONDS", "900"))
 REQUEST_TIMEOUT_SECONDS = int(os.getenv("REQUEST_TIMEOUT_SECONDS", "15"))
 USER_AGENT = os.getenv(
     "USER_AGENT",
-    "yr-api-metrics/1.0 (+https://github.com/example/yr-api-metrics)",
+    "yr-api-metrics/1.0 github.com/free-kittens/yr-api-metrics",
 )
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 
