@@ -63,7 +63,7 @@ without warning.
 ## Running it
 
 Images are published to `ghcr.io/free-kittens/yr-api-metrics`. Each release
-has its own tag, such as `1.0.1`, and `latest` follows the newest. From
+has its own tag, such as `1.1.0`, and `latest` follows the newest. From
 version 1.1.0 they run on `linux/amd64` (regular PCs and servers) and
 `linux/arm64`, such as a Raspberry Pi with a 64-bit OS. Older versions are
 `linux/arm64` only.
@@ -73,7 +73,7 @@ With Docker Compose:
 ```yaml
 services:
   yr-api-metrics:
-    image: ghcr.io/free-kittens/yr-api-metrics:1.0.1
+    image: ghcr.io/free-kittens/yr-api-metrics:1.1.0
     container_name: yr-api-metrics
     ports:
       - "8000:8000"
@@ -89,7 +89,7 @@ Or with plain Docker:
 docker run -d --name yr-api-metrics -p 8000:8000 \
   -e WEATHER_API_URL='https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.9139&lon=10.7522&altitude=10' \
   -e USER_AGENT='yr-api-metrics/1.0 you@example.com' \
-  ghcr.io/free-kittens/yr-api-metrics:1.0.1
+  ghcr.io/free-kittens/yr-api-metrics:1.1.0
 ```
 
 Then check `http://<host>:8000/metrics`. The exporter fetches the forecast as it
