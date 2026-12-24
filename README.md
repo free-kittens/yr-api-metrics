@@ -62,9 +62,11 @@ without warning.
 
 ## Running it
 
-Images for `linux/arm64`, such as a Raspberry Pi with a 64-bit OS, are
-published to `ghcr.io/free-kittens/yr-api-metrics`. Each release has its own
-tag, such as `1.0.1`, and `latest` follows the newest.
+Images are published to `ghcr.io/free-kittens/yr-api-metrics`. Each release
+has its own tag, such as `1.0.1`, and `latest` follows the newest. From
+version 1.1.0 they run on `linux/amd64` (regular PCs and servers) and
+`linux/arm64`, such as a Raspberry Pi with a 64-bit OS. Older versions are
+`linux/arm64` only.
 
 With Docker Compose:
 
@@ -106,6 +108,17 @@ scrape_configs:
 The values only change every `POLL_INTERVAL_SECONDS`, so a scrape interval of a
 minute or more is plenty.
 
+### Checking an image
+
+From version 1.1.0 each image has a signed build provenance attestation, which
+shows that it was built by this repository's workflow from a tagged commit.
+With the [GitHub CLI](https://cli.github.com):
+
+```bash
+gh attestation verify oci://ghcr.io/free-kittens/yr-api-metrics:1.1.0 \
+  --repo free-kittens/yr-api-metrics
+```
+
 ## Known limits
 
 - **Old values stay when a fetch fails.** `weather_exporter_up` drops to 0, but
@@ -116,7 +129,6 @@ minute or more is plenty.
   `If-Modified-Since`. The exporter does neither and fetches on its own
   interval, so keep `POLL_INTERVAL_SECONDS` at the default 15 minutes or
   longer.
-- **ARM only.** There's no image for regular PCs (`amd64`) yet.
 
 ## Development
 
