@@ -26,3 +26,37 @@ jobs:
         run: python -m compileall -q .
       - name: The app imports
         run: python -c "import app"
+      - name: The README banner is up to date
+        run: python3 scripts/banner.py --check
+
+  rules:
+    name: Alert rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PROMETHEUS: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check and test the rules
+        run: |
+          docker run --rm -v "$PWD/alerts:/src:ro" --entrypoint promtool "$PROMETHEUS" check rules /src/yr-api-metrics-alerts.yml
+          docker run --rm -v "$PWD/alerts:/src:ro" --entrypoint promtool "$PROMETHEUS" test rules /src/yr-api-metrics-alerts.test.yml
+      - name: The dashboard is valid JSON
+        run: jq -e '.panels | length > 0' dashboards/yr-api-metrics.json > /dev/null
+
+  # New dependencies must use a license on this list (BL-05). Ask before
+  # adding one that isn't, and say why in AGENTS.md.
+  licenses:
+    name: Dependency licenses
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, MPL-2.0, CC0-1.0, Unlicense

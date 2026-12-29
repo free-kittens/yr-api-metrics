@@ -1,0 +1,21 @@
+# Local checks before a commit is made (BL-06, BL-08), with pre-commit
+# (https://pre-commit.com). They catch mistakes early on the person's machine;
+# the CI checks are still what enforces them. Install with:
+#   pre-commit install --hook-type pre-commit --hook-type commit-msg
+# Hooks are pinned to a commit SHA (BL-03). Update them with
+# `pre-commit autoupdate --freeze`, or Renovate's pre-commit manager.
+repos:
+  # Commit messages follow Conventional Commits.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8 # frozen: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  # No verified secrets in what is about to be committed. Needs the
+  # trufflehog binary on the PATH, or change language to docker_image.
+  - repo: https://github.com/trufflesecurity/trufflehog
+    rev: 3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # frozen: v3.101.0
+    hooks:
+      - id: trufflehog
+        stages: [pre-commit]

@@ -1,3 +1,39 @@
+```ansi
+
+              [0;35m╲  ╲  [0m[0;34m────════[0m[0;35m░▒▓[0m[0;34m██████████████████████████████████[0m[0;35m▓▒░[0m[0;34m════────[0m[0;35m  ╱  ╱[0m
+                   [0;34m╲ ╲[0m      [0;35m╲[0m   [1;37mw e a t h e r   e x p o r t e r[0m   [0;35m╱[0m      [0;34m╱ ╱[0m
+
+          [1;37m██[0m[0;34m╗[0m   [1;37m██[0m[0;34m╗[0m[1;37m██████[0m[0;34m╗[0m    [1;37m███[0m[0;34m╗[0m   [1;37m███[0m[0;34m╗[0m[1;37m███████[0m[0;34m╗[0m[1;37m████████[0m[0;34m╗[0m[1;37m██████[0m[0;34m╗[0m [1;37m██[0m[0;34m╗[0m [1;37m██████[0m[0;34m╗[0m[1;37m███████[0m[0;34m╗[0m
+          [0;34m╚[0m[1;37m██[0m[0;34m╗[0m [1;37m██[0m[0;34m╔╝[0m[1;37m██[0m[0;34m╔══[0m[1;37m██[0m[0;34m╗[0m   [1;37m████[0m[0;34m╗[0m [1;37m████[0m[0;34m║[0m[1;37m██[0m[0;34m╔════╝╚══[0m[1;37m██[0m[0;34m╔══╝[0m[1;37m██[0m[0;34m╔══[0m[1;37m██[0m[0;34m╗[0m[1;37m██[0m[0;34m║[0m[1;37m██[0m[0;34m╔════╝[0m[1;37m██[0m[0;34m╔════╝[0m
+           [0;34m╚[0m[1;35m████[0m[0;34m╔╝[0m [1;35m██████[0m[0;34m╔╝[0m   [1;35m██[0m[0;34m╔[0m[1;35m████[0m[0;34m╔[0m[1;35m██[0m[0;34m║[0m[1;35m█████[0m[0;34m╗[0m     [1;35m██[0m[0;34m║[0m   [1;35m██████[0m[0;34m╔╝[0m[1;35m██[0m[0;34m║[0m[1;35m██[0m[0;34m║[0m     [1;35m███████[0m[0;34m╗[0m
+            [0;34m╚[0m[1;35m██[0m[0;34m╔╝[0m  [1;35m██[0m[0;34m╔══[0m[1;35m██[0m[0;34m╗[0m   [1;35m██[0m[0;34m║╚[0m[1;35m██[0m[0;34m╔╝[0m[1;35m██[0m[0;34m║[0m[1;35m██[0m[0;34m╔══╝[0m     [1;35m██[0m[0;34m║[0m   [1;35m██[0m[0;34m╔══[0m[1;35m██[0m[0;34m╗[0m[1;35m██[0m[0;34m║[0m[1;35m██[0m[0;34m║[0m     [0;34m╚════[0m[1;35m██[0m[0;34m║[0m
+             [0;35m██[0m[0;34m║[0m   [0;35m██[0m[0;34m║[0m  [0;35m██[0m[0;34m║[0m   [0;35m██[0m[0;34m║[0m [0;34m╚═╝[0m [0;35m██[0m[0;34m║[0m[0;35m███████[0m[0;34m╗[0m   [0;35m██[0m[0;34m║[0m   [0;35m██[0m[0;34m║[0m  [0;35m██[0m[0;34m║[0m[0;35m██[0m[0;34m║╚[0m[0;35m██████[0m[0;34m╗[0m[0;35m███████[0m[0;34m║[0m
+             [0;34m╚═╝[0m   [0;34m╚═╝[0m  [0;34m╚═╝[0m   [0;34m╚═╝[0m     [0;34m╚═╝╚══════╝[0m   [0;34m╚═╝[0m   [0;34m╚═╝[0m  [0;34m╚═╝╚═╝[0m [0;34m╚═════╝╚══════╝[0m
+
+                   [0;34m╱ ╱[0m      [0;35m╱[0m                [1;35m=^.^=[0m                [0;35m╲[0m      [0;34m╲ ╲[0m
+               [0;34m────════[0m[0;35m▓▒░[0m   [1;37mmet norway[0m[0;35m  ┼  [0m[1;37mprometheus[0m[0;35m  ┼  [0m[1;37mgrafana[0m   [0;35m░▒▓[0m[0;34m════────[0m
+
+[0;34m════════════════════════════════════════════════════════════════════════════════════════════════[0m
+  [2;37mSOURCE  :[0m [1;37mmet norway forecast[0m         [2;37mSERVES  :[0m [0;35m/metrics on 8000[0m
+  [2;37mLANG    :[0m [1;37mpython[0m                      [2;37mARCH    :[0m [0;35mamd64 / arm64[0m
+[0;34m══[0m[0;35m[ [0m[1;35mMETRICS[0m[0;35m ][0m[0;34m═══════════════════════════════════════════════════════════════════════════════════[0m
+  [1;37mair temperature     [0m[0;37mweather_air_temperature_celsius[0m
+  [1;37mhumidity            [0m[0;37mweather_relative_humidity_percent[0m
+  [1;37mpressure            [0m[0;37mweather_air_pressure_at_sea_level_hpa[0m
+  [1;37mcloud cover         [0m[0;37mweather_cloud_area_fraction_percent[0m
+  [1;37mwind                [0m[0;37mweather_wind_speed_meters_per_second[0m
+  [1;37mrain                [0m[0;37mweather_next_1_hours_precipitation_amount_mm[0m
+  [1;37mexporter health     [0m[0;37mweather_exporter_up[0m
+[0;34m══[0m[0;35m[ [0m[1;35mCREDIT[0m[0;35m ][0m[0;34m════════════════════════════════════════════════════════════════════════════════════[0m
+
+  [1;37mforecast by met norway[0m[0;35m  ┼  [0m[1;37mcc by 4.0[0m[0;35m  ┼  [0m[1;37mnlod 2.0[0m
+
+[0;34m────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[2;37m  yr-api-metrics.nfo                                               free-kittens // purr // eof  [0m
+```
+
+[![test](https://img.shields.io/github/actions/workflow/status/free-kittens/yr-api-metrics/test.yml?branch=main&label=test&style=flat-square&color=b048b5)](https://github.com/free-kittens/yr-api-metrics/actions/workflows/test.yml) [![image](https://img.shields.io/github/actions/workflow/status/free-kittens/yr-api-metrics/image.yml?label=image&style=flat-square&color=b048b5)](https://github.com/free-kittens/yr-api-metrics/actions/workflows/image.yml) [![commits](https://img.shields.io/github/actions/workflow/status/free-kittens/yr-api-metrics/commits.yml?label=commits&style=flat-square&color=b048b5)](https://github.com/free-kittens/yr-api-metrics/actions/workflows/commits.yml) [![release](https://img.shields.io/github/v/release/free-kittens/yr-api-metrics?display_name=tag&sort=semver&style=flat-square&color=b048b5)](https://github.com/free-kittens/yr-api-metrics/releases) [![ghcr.io](https://img.shields.io/badge/ghcr.io-amd64%20%7C%20arm64-3b4cc0?style=flat-square)](https://github.com/free-kittens/yr-api-metrics/pkgs/container/yr-api-metrics) [![license](https://img.shields.io/github/license/free-kittens/yr-api-metrics?style=flat-square&color=3b4cc0)](LICENSE) [![data](https://img.shields.io/badge/data-MET%20Norway%20CC%20BY%204.0-3b4cc0?style=flat-square)](https://creativecommons.org/licenses/by/4.0/) [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-3b4cc0?style=flat-square)](https://www.conventionalcommits.org)
+
 # yr-api-metrics
 
 Fetches the weather forecast for one place from
@@ -108,6 +144,26 @@ scrape_configs:
 The values only change every `POLL_INTERVAL_SECONDS`, so a scrape interval of a
 minute or more is plenty.
 
+### Grafana dashboard
+
+[`dashboards/yr-api-metrics.json`](dashboards/yr-api-metrics.json) is an
+example dashboard: the weather for the current hour at the top, then
+temperature, humidity and cloud cover, precipitation, wind, air pressure, and
+whether the exporter is fetching. It credits MET Norway at the bottom, as the
+data license asks.
+
+Import it in Grafana (Dashboards, New, Import), then pick your Prometheus data
+source in the Data source drop-down. The Exporter drop-down lists every
+`instance` that serves `weather_exporter_up`, if you run more than one place.
+
+### Alerts
+
+[`alerts/yr-api-metrics-alerts.yml`](alerts/yr-api-metrics-alerts.yml) has
+Prometheus alert rules for when the exporter stops reporting, can't reach MET
+Norway for 45 minutes, or hasn't had a forecast for 2 hours. Add the file to
+`rule_files` in Prometheus, or import it in Grafana (Alerting, Alert rules,
+Import). They are tested with `promtool` in CI.
+
 ### Checking an image
 
 From version 1.1.0 each image has a signed build provenance attestation, which
@@ -140,7 +196,9 @@ WEATHER_API_URL='https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=
 ```
 
 Pull requests run [Ruff](https://docs.astral.sh/ruff/), check that the app
-imports, and build and start the image. To check locally:
+imports, test the alert rules, check the licenses of new dependencies and the
+commit messages, and build and start the image.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full list. To check locally:
 
 ```bash
 ruff check .
