@@ -1,8 +1,10 @@
 # Scans the repository and the deployed images for known vulnerabilities
-# every morning (BL-05). The run fails when something is found, so GitHub
-# notifies the repository's owner; the details are in the run's summary.
-# Ignore findings that don't apply in osv-scanner.toml, with a reason and an
-# expiry date.
+# every morning (BL-05). The run fails when a vulnerability has a fixed
+# version, so GitHub notifies the repository's owner, or when a scan itself
+# fails. Findings without a fix, mostly in Debian packages of the base image,
+# are listed in the run's summary but don't fail it: there's nothing to update
+# yet. Ignore findings that don't apply in osv-scanner.toml, with a reason and
+# an expiry date.
 name: osv scan
 
 on:
@@ -44,18 +46,47 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/osv-scanner"
 
       - name: Scan
+        env:
+          # A vulnerability is fixable when the affected range for the scanned
+          # package's own ecosystem (PyPI, Debian:13, ...) has a fixed version.
+          FIXABLE: >-
+            [ .results[]?.packages[]? | .package as $p | .vulnerabilities[]?
+              | select(any(.affected[]?; .package.ecosystem == $p.ecosystem
+                  and .package.name == $p.name
+                  and any(.ranges[]?.events[]?; has("fixed"))))
+              | "\($p.name) \($p.version): \(.id)" ] | unique | .[]
         run: |
           osv="$RUNNER_TEMP/bin/osv-scanner"
-          found=0
-          {
-            echo "## Repository"
-            "$osv" scan source --recursive --format markdown . || found=1
-            for image in $IMAGES; do
-              echo "## $image"
-              "$osv" scan image --format markdown "$image" || found=1
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$found" = 1 ]; then
-            echo "::error::Vulnerabilities found, or a scan failed. See the run's summary."
-            exit 1
+          failed=0
+          : > fixable.txt
+          # osv-scanner exits with 1 when it finds vulnerabilities, and with
+          # another non-zero code when the scan itself fails.
+          scan() {
+            name=$1
+            shift
+            echo "## $name" >> "$GITHUB_STEP_SUMMARY"
+            "$osv" scan "$@" --format markdown >> "$GITHUB_STEP_SUMMARY" || true
+            rc=0
+            "$osv" scan "$@" --format json > osv.json || rc=$?
+            if [ "$rc" -gt 1 ]; then
+              echo "::error::The scan of $name failed (exit code $rc)."
+              failed=1
+              return
+            fi
+            jq -r "$FIXABLE" osv.json | sed "s|^|$name: |" >> fixable.txt
+          }
+          scan repository source --recursive .
+          for image in $IMAGES; do
+            scan "$image" image "$image"
+          done
+          if [ -s fixable.txt ]; then
+            {
+              echo "## Vulnerabilities with a fix"
+              sed 's/^/- /' fixable.txt
+            } >> "$GITHUB_STEP_SUMMARY"
+            while read -r line; do echo "::error::Fixable: $line"; done < fixable.txt
+            failed=1
+          elif [ "$failed" = 0 ]; then
+            echo "No vulnerabilities with a fix. Any others are listed in the run's summary."
           fi
+          exit "$failed"

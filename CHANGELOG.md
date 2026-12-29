@@ -22,7 +22,8 @@ earlier versions are `linux/arm64` only.
 - Each published image carries an SPDX SBOM listing what is inside it. See
   it with `docker buildx imagetools inspect ghcr.io/free-kittens/yr-api-metrics:<version> --format "{{ json .SBOM }}"`.
 - An ANSI banner and badges at the top of the README.
-- A daily osv-scanner scan of the repository and the published image.
+- A daily osv-scanner scan of the repository and the published image. It
+  fails only on vulnerabilities that have a fix.
 
 ### Changed
 
