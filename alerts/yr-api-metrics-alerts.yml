@@ -1,0 +1,45 @@
+# Alert rules for yr-api-metrics, in Prometheus rule format. Load them into
+# Prometheus (rule_files) or Grafana (Alerting > Alert rules > Import). Test
+# them with promtool: yr-api-metrics-alerts.test.yml.
+#
+# The weather metrics keep their last value when a fetch fails, so the rules
+# watch the exporter's own metrics instead. They assume the default
+# POLL_INTERVAL_SECONDS of 15 minutes.
+groups:
+  - name: yr-api-metrics
+    rules:
+      - alert: WeatherExporterMissing
+        expr: absent_over_time(weather_exporter_up[30m])
+        labels:
+          severity: warning
+        annotations:
+          summary: "No metrics from yr-api-metrics for 30 minutes"
+          description: >-
+            Prometheus has no weather_exporter_up at all, so the exporter isn't
+            running or isn't being scraped. Check the container, then the
+            Prometheus target page.
+
+      - alert: WeatherFetchFailing
+        expr: weather_exporter_up == 0
+        for: 45m
+        labels:
+          severity: warning
+        annotations:
+          summary: "yr-api-metrics on {{ $labels.instance }} can't fetch the forecast"
+          description: >-
+            The last fetches from MET Norway failed for 45 minutes, and the
+            weather metrics show old values. The exporter's log says why: a
+            wrong WEATHER_API_URL, the network, or MET Norway blocking a
+            User-Agent without contact details.
+
+      - alert: WeatherForecastStale
+        expr: time() - weather_exporter_last_success_timestamp_seconds > 2 * 3600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "yr-api-metrics on {{ $labels.instance }} hasn't fetched a forecast for 2 hours"
+          description: >-
+            The last successful fetch was {{ $value | humanizeDuration }} ago.
+            If weather_exporter_up still says 1, the poll loop has stopped:
+            restart the container and check its log.

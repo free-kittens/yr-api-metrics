@@ -1,0 +1,81 @@
+# Tests yr-api-metrics-alerts.yml:
+#   docker run --rm -v "$PWD/alerts:/src:ro" --entrypoint promtool \
+#     prom/prometheus:v3.17.0 test rules /src/yr-api-metrics-alerts.test.yml
+#
+# Scraped every minute. Time starts at 0, and a fetch works every 15 minutes.
+rule_files: [yr-api-metrics-alerts.yml]
+evaluation_interval: 1m
+
+tests:
+  - name: a working exporter stays quiet
+    interval: 1m
+    input_series:
+      - series: weather_exporter_up{instance="weather:8000", job="weather"}
+        values: 1x180
+      # The last success moves forward every 15 minutes.
+      - series: weather_exporter_last_success_timestamp_seconds{instance="weather:8000", job="weather"}
+        values: 0x14 900x14 1800x14 2700x14 3600x14 4500x14 5400x14 6300x14 7200x14 8100x14 9000x14 9900x14
+    alert_rule_test:
+      - {alertname: WeatherExporterMissing, eval_time: 3h}
+      - {alertname: WeatherFetchFailing, eval_time: 3h}
+      - {alertname: WeatherForecastStale, eval_time: 3h}
+
+  - name: no metrics at all
+    interval: 1m
+    input_series:
+      - series: weather_exporter_up{instance="weather:8000", job="weather"}
+        values: 1x10 _x60
+    alert_rule_test:
+      - {alertname: WeatherExporterMissing, eval_time: 30m}
+      - eval_time: 45m
+        alertname: WeatherExporterMissing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "No metrics from yr-api-metrics for 30 minutes"
+              description: >-
+                Prometheus has no weather_exporter_up at all, so the exporter
+                isn't running or isn't being scraped. Check the container, then
+                the Prometheus target page.
+
+  - name: fetches failing for 45 minutes
+    interval: 1m
+    input_series:
+      - series: weather_exporter_up{instance="weather:8000", job="weather"}
+        values: 1x10 0x60
+      - series: weather_exporter_last_success_timestamp_seconds{instance="weather:8000", job="weather"}
+        values: 600x70
+    alert_rule_test:
+      - {alertname: WeatherFetchFailing, eval_time: 50m}
+      - eval_time: 60m
+        alertname: WeatherFetchFailing
+        exp_alerts:
+          - exp_labels: {severity: warning, instance: "weather:8000", job: "weather"}
+            exp_annotations:
+              summary: "yr-api-metrics on weather:8000 can't fetch the forecast"
+              description: >-
+                The last fetches from MET Norway failed for 45 minutes, and the
+                weather metrics show old values. The exporter's log says why: a
+                wrong WEATHER_API_URL, the network, or MET Norway blocking a
+                User-Agent without contact details.
+
+  - name: a stuck poll loop that still says up
+    interval: 1m
+    input_series:
+      - series: weather_exporter_up{instance="weather:8000", job="weather"}
+        values: 1x180
+      - series: weather_exporter_last_success_timestamp_seconds{instance="weather:8000", job="weather"}
+        values: 0x180
+    alert_rule_test:
+      - {alertname: WeatherFetchFailing, eval_time: 2h15m}
+      - {alertname: WeatherForecastStale, eval_time: 2h5m}
+      - eval_time: 2h15m
+        alertname: WeatherForecastStale
+        exp_alerts:
+          - exp_labels: {severity: warning, instance: "weather:8000", job: "weather"}
+            exp_annotations:
+              summary: "yr-api-metrics on weather:8000 hasn't fetched a forecast for 2 hours"
+              description: >-
+                The last successful fetch was 2h 15m 0s ago. If
+                weather_exporter_up still says 1, the poll loop has stopped:
+                restart the container and check its log.

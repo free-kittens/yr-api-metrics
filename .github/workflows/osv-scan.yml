@@ -1,0 +1,61 @@
+# Scans the repository and the deployed images for known vulnerabilities
+# every morning (BL-05). The run fails when something is found, so GitHub
+# notifies the repository's owner; the details are in the run's summary.
+# Ignore findings that don't apply in osv-scanner.toml, with a reason and an
+# expiry date.
+name: osv scan
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/osv-scan.yml
+      - osv-scanner.toml
+
+permissions: {}
+
+env:
+  OSV_VERSION: v2.8.1
+  OSV_SHA256: 57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f # osv-scanner_linux_amd64
+  # The images that are actually deployed, as they run: name:version@sha256:...
+  # Separate them with spaces. Leave empty to scan only the repository.
+  # Update this when a release is published.
+  IMAGES: "ghcr.io/free-kittens/yr-api-metrics:1.1.0@sha256:9eb7a3ccde3e939dff901f8075437e8b20985970b75410aaf5b3e0feb4a49a81"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install osv-scanner
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/bin/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/$OSV_VERSION/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $RUNNER_TEMP/bin/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bin/osv-scanner"
+
+      - name: Scan
+        run: |
+          osv="$RUNNER_TEMP/bin/osv-scanner"
+          found=0
+          {
+            echo "## Repository"
+            "$osv" scan source --recursive --format markdown . || found=1
+            for image in $IMAGES; do
+              echo "## $image"
+              "$osv" scan image --format markdown "$image" || found=1
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$found" = 1 ]; then
+            echo "::error::Vulnerabilities found, or a scan failed. See the run's summary."
+            exit 1
+          fi
